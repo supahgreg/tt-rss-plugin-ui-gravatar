@@ -1,6 +1,5 @@
 <?php
 class UI_Gravatar extends Plugin {
-	private $host;
 	private $gravatar_hash = "";
 
 	function about() {
@@ -12,16 +11,12 @@ class UI_Gravatar extends Plugin {
 	}
 
 	function init($host) {
-		$this->host = $host;
-
 		$sth = $this->pdo->prepare("SELECT email FROM ttrss_users WHERE id = ?");
 		$sth->execute([($_SESSION['uid'] ?? 0)]);
 
 		if ($row = $sth->fetch()) {
 			$this->gravatar_hash = md5(trim($row['email']));
 		}
-
-		//$host->add_hook($host::HOOK_PREFS_TAB, $this);
 	}
 
 	function get_js() {
