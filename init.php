@@ -1,5 +1,7 @@
 <?php
 class UI_Gravatar extends Plugin {
+
+	/** @var string */
 	private $gravatar_hash = "";
 
 	function about() {
