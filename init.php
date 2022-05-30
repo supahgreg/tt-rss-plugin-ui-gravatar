@@ -9,7 +9,7 @@ class UI_Gravatar extends Plugin {
 			"Shows your globally recognized avatar (Gravatar) in the UI",
 			"fox",
 			false,
-			"https://git.tt-rss.org/fox/ttrss-ui-gravatar");
+			"https://dev.tt-rss.org/fox/ttrss-ui-gravatar");
 	}
 
 	function init($host) {
